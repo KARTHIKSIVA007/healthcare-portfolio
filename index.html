@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Healthcare No-Show Analysis | BA Portfolio</title>
+    
+    <!-- SECTION: Meta SEO -->
+    <meta name="description" content="A comprehensive Business Analysis portfolio project investigating healthcare no-shows, root causes, and actionable recommendations.">
+    
+    <!-- SECTION: Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- SECTION: CSS Settings -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- SECTION: JS Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <!-- SECTION 0: STICKY NAVIGATION -->
+    <header class="site-header" id="site-header">
+        <nav class="navbar container">
+            <div class="logo">HealthData<span>.</span></div>
+            <button class="hamburger" aria-label="Toggle navigation" id="hamburger-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#hero" class="nav-link active">Home</a></li>
+                <li><a href="#business-problem" class="nav-link">Problem</a></li>
+                <li><a href="#key-metrics" class="nav-link">Metrics</a></li>
+                <li><a href="#data-analysis" class="nav-link">Analysis</a></li>
+                <li><a href="#root-cause" class="nav-link">Root Causes</a></li>
+                <li><a href="#recommendations" class="nav-link">Recommendations</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- SECTION 1: HERO -->
+        <section id="hero" class="hero fade-in-section">
+            <div class="container hero-content">
+                <span class="tag-line">Healthcare Business Analysis &middot; Portfolio Project</span>
+                <h1 class="big-headline">Why Are 1 in 3 Hospital Patients Not Showing Up?</h1>
+                <p class="sub-headline">A data-driven investigation into appointment no-shows at a 500-bed private hospital &mdash; root causes, revenue impact, and actionable recommendations.</p>
+                
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="document.getElementById('data-analysis').scrollIntoView({behavior: 'smooth'})">View Analysis</button>
+                    <button class="btn btn-outline" onclick="generateDatasetCSV()">Download Target Dataset</button>
+                </div>
+                
+                <div class="stat-pills">
+                    <div class="pill"><strong>28%</strong> No-show Rate</div>
+                    <div class="pill"><strong>&#8377;2.1Cr</strong> Revenue at Risk</div>
+                    <div class="pill"><strong>12</strong> Departments</div>
+                    <div class="pill"><strong>6,000</strong> Appointments Analysed</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: BUSINESS PROBLEM -->
+        <section id="business-problem" class="business-problem section-padding fade-in-section">
+            <div class="container">
+                <div class="two-column-layout">
+                    <article class="text-content">
+                        <h2>The Business Problem</h2>
+                        <p>Patient "no-shows" (missed appointments without prior cancellation) represent a significant hidden leak in modern healthcare operations. They create idle time for highly skilled medical staff, artificially inflate waiting lists, and severely impact the hospital's financial margins.</p>
+                        <p>This study investigates a 500-bed private hospital across 12 key departments, where the average no-show rate has escalated to an alarming <strong>28%</strong>. This elevated incidence severely disrupts daily workflows and diminishes patient care throughput.</p>
+                        <p>As a Business Analyst, my objective was to dissect thousands of raw appointment records, determine the true revenue impact, uncover underlying behavioral root causes, and propose targeted, high-impact strategies to radically reduce these occurrences.</p>
+                    </article>
+                    <aside class="problem-card card">
+                        <h3>Problem Statement</h3>
+                        <ul class="problem-list">
+                            <li><strong>Stakeholders:</strong> COO, Dept Heads, Scheduling Team, Finance</li>
+                            <li><strong>Objective:</strong> Reduce no-show rate from 28% to 15%</li>
+                            <li><strong>Timeline:</strong> Q1 2024 analysis</li>
+                            <li><strong>Tools Used:</strong> Excel, Power BI, SQL, PowerPoint</li>
+                        </ul>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: KEY METRICS -->
+        <section id="key-metrics" class="key-metrics section-padding fade-in-section bg-light">
+            <div class="container">
+                <h2 class="section-title visually-hidden">Key Performance Indicators</h2>
+                
+                <!-- Primary KPIs -->
+                <div class="metric-grid-primary">
+                    <div class="kpi-card card border-red">
+                        <div class="kpi-value kpi-red"><span class="counter" data-target="28.3" data-decimals="1">0</span>%</div>
+                        <div class="kpi-label">Current No-show Rate</div>
+                    </div>
+                    <div class="kpi-card card border-red">
+                        <div class="kpi-value kpi-red">&#8377;<span class="counter" data-target="2.1" data-decimals="1">0</span> Crore</div>
+                        <div class="kpi-label">Annual Revenue at Risk</div>
+                    </div>
+                    <div class="kpi-card card border-green">
+                        <div class="kpi-value kpi-green"><span class="counter" data-target="15" data-decimals="0">0</span>%</div>
+                        <div class="kpi-label">Target No-show Rate</div>
+                    </div>
+                    <div class="kpi-card card border-green">
+                        <div class="kpi-value kpi-green">&#8377;<span class="counter" data-target="1.4" data-decimals="1">0</span> Crore</div>
+                        <div class="kpi-label">Recoverable Revenue</div>
+                    </div>
+                </div>
+
+                <!-- Secondary KPIs -->
+                <div class="metric-grid-secondary mt-xl">
+                    <div class="kpi-card-small card">
+                        <div class="kpi-number"><span class="counter" data-target="6000" data-decimals="0">0</span></div>
+                        <div class="kpi-text">Appointments Analysed</div>
+                    </div>
+                    <div class="kpi-card-small card">
+                        <div class="kpi-number"><span class="counter" data-target="12" data-decimals="0">0</span></div>
+                        <div class="kpi-text">Departments Covered</div>
+                    </div>
+                    <div class="kpi-card-small card">
+                        <div class="kpi-number"><span class="counter" data-target="18" data-decimals="0">0</span>%</div>
+                        <div class="kpi-text">Patients = 51% of no-shows</div>
+                    </div>
+                    <div class="kpi-card-small card">
+                        <div class="kpi-number"><span class="counter" data-target="34" data-decimals="0">0</span>%</div>
+                        <div class="kpi-text">Drop with WhatsApp reminders</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: DATA & ANALYSIS -->
+        <section id="data-analysis" class="data-analysis section-padding fade-in-section">
+            <div class="container">
+                <h2 class="section-title">What the Data Reveals</h2>
+                <div class="chart-grid">
+                    
+                    <!-- Chart 1 -->
+                    <div class="chart-card card">
+                        <h3>No-show Rate by Department</h3>
+                        <div class="chart-container">
+                            <canvas id="chartDept"></canvas>
+                        </div>
+                        <p class="chart-insight fade-insight">Psychiatry and General OPD represent the highest risk areas requiring immediate intervention.</p>
+                    </div>
+
+                    <!-- Chart 2 -->
+                    <div class="chart-card card">
+                        <h3>No-show Rate by Booking Lead Time</h3>
+                        <div class="chart-container">
+                            <canvas id="chartLeadTime"></canvas>
+                        </div>
+                        <p class="chart-insight fade-insight">Appointments booked more than 14 days in advance show drastically higher failure rates.</p>
+                    </div>
+
+                    <!-- Chart 3 -->
+                    <div class="chart-card card">
+                        <h3>Reminder Channel Effectiveness</h3>
+                        <div class="chart-container">
+                            <canvas id="chartChannel"></canvas>
+                        </div>
+                        <p class="chart-insight fade-insight">Interactive channels like WhatsApp and direct calls double the attendance rate versus SMS.</p>
+                    </div>
+
+                    <!-- Chart 4 -->
+                    <div class="chart-card card">
+                        <h3>No-show by Day of Week</h3>
+                        <div class="chart-container">
+                            <canvas id="chartDay"></canvas>
+                        </div>
+                        <p class="chart-insight fade-insight">Mondays and Fridays experience the most significant absentee volumes.</p>
+                    </div>
+
+                    <!-- Chart 5 -->
+                    <div class="chart-card card">
+                        <h3>Patient Segment Breakdown</h3>
+                        <div class="chart-container">
+                            <canvas id="chartSegment"></canvas>
+                        </div>
+                        <p class="chart-insight fade-insight">Over 46% of all no-shows are attributed to patients with at least one prior missed appointment.</p>
+                    </div>
+
+                    <!-- Chart 6 -->
+                    <div class="chart-card card">
+                        <h3>Revenue Recovery Scenario</h3>
+                        <div class="chart-container">
+                            <canvas id="chartRevenue"></canvas>
+                        </div>
+                        <p class="chart-insight fade-insight">Achieving the 15% target rate unlocks roughly ₹1.4 Crore in annual operational value.</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: ROOT CAUSE ANALYSIS -->
+        <section id="root-cause" class="root-cause section-padding fade-in-section bg-light">
+            <div class="container">
+                <h2 class="section-title">4 Root Causes Identified</h2>
+                <div class="rca-grid">
+                    
+                    <!-- Card 1 -->
+                    <div class="rca-card card">
+                        <div class="rca-header">
+                            <span class="rca-number">01</span>
+                            <h3>Reminder Gap</h3>
+                        </div>
+                        <div class="rca-body">
+                            <ul>
+                                <li>43% of no-show appointments had NO reminder sent</li>
+                                <li>Reminder sent >48 hrs before = 38% no-show vs 19% when sent 24 hrs before</li>
+                                <li>Phone channel has 2.5&times; better response than SMS</li>
+                            </ul>
+                            <p class="implication"><em>So what: Timing and channel of reminders matters more than simply sending them.</em></p>
+                        </div>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="rca-card card">
+                        <div class="rca-header">
+                            <span class="rca-number">02</span>
+                            <h3>Lead Time Problem</h3>
+                        </div>
+                        <div class="rca-body">
+                            <ul>
+                                <li>61% of no-shows booked 8+ days in advance</li>
+                                <li>Patients forget, find alternatives, or their condition resolves naturally</li>
+                                <li>Psychiatry has 74% of bookings with 10+ day lead times</li>
+                            </ul>
+                            <p class="implication"><em>So what: Long booking windows without targeted re-confirmation are a silent killer.</em></p>
+                        </div>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="rca-card card">
+                        <div class="rca-header">
+                            <span class="rca-number">03</span>
+                            <h3>Repeat Offender Concentration</h3>
+                        </div>
+                        <div class="rca-body">
+                            <ul>
+                                <li>Just 18% of patients cause 51% of all no-shows</li>
+                                <li>These patients have 2+ prior no-shows in their historical record</li>
+                                <li>No current system flags or treats these patients differently</li>
+                            </ul>
+                            <p class="implication"><em>So what: A high-risk patient list could target 51% of the entire problem directly.</em></p>
+                        </div>
+                    </div>
+
+                    <!-- Card 4 -->
+                    <div class="rca-card card">
+                        <div class="rca-header">
+                            <span class="rca-number">04</span>
+                            <h3>Scheduling Policy Gaps</h3>
+                        </div>
+                        <div class="rca-body">
+                            <ul>
+                                <li>Monday 8&ndash;10am and Friday 4&ndash;6pm slots: 36&ndash;40% no-show rate</li>
+                                <li>These slots are filled first by booking system &mdash; not last</li>
+                                <li>No overbooking or waitlisting policy exists</li>
+                            </ul>
+                            <p class="implication"><em>So what: Schedule structure is inadvertently amplifying no-shows, not managing them.</em></p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 6: RECOMMENDATIONS -->
+        <section id="recommendations" class="recommendations section-padding fade-in-section">
+            <div class="container">
+                <h2 class="section-title">4 Recommendations for the COO</h2>
+                <div class="timeline">
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-week">Week 1-2</div>
+                        <div class="timeline-card card">
+                            <h3>Tiered Reminder Protocol</h3>
+                            <ul>
+                                <li>WhatsApp + call for high-risk patients 24 hrs before</li>
+                                <li>Auto-flag patients with 2+ no-show history</li>
+                            </ul>
+                            <div class="meta-data">
+                                <span class="meta-impact">Impact: -8 to -10% no-show rate</span>
+                                <span class="meta-owner">Owner: Operations Team</span>
+                                <span class="meta-effort">Effort: Low</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-week">Week 2-4</div>
+                        <div class="timeline-card card">
+                            <h3>Waitlist &amp; Overbooking Policy</h3>
+                            <ul>
+                                <li>Overbook Psychiatry and OPD slots by 10-15%</li>
+                                <li>SMS waitlist confirmation within 2 hrs of no-show</li>
+                            </ul>
+                            <div class="meta-data">
+                                <span class="meta-impact">Impact: -4 to -5% effective slot loss</span>
+                                <span class="meta-owner">Owner: Scheduling Team</span>
+                                <span class="meta-effort">Effort: Medium</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-week">Week 4-6</div>
+                        <div class="timeline-card card">
+                            <h3>Soft Deposit for New Patients</h3>
+                            <ul>
+                                <li>&#8377;200-500 refundable deposit for bookings 7+ days out</li>
+                                <li>Via phone/walk-in channel (highest no-show channel)</li>
+                            </ul>
+                            <div class="meta-data">
+                                <span class="meta-impact">Impact: -5 to -7% no-show in new patients</span>
+                                <span class="meta-owner">Owner: Finance + Front Desk</span>
+                                <span class="meta-effort">Effort: Medium</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-week">Week 6-8</div>
+                        <div class="timeline-card card">
+                            <h3>Slot Rebalancing Policy</h3>
+                            <ul>
+                                <li>Reduce Monday 8am and Friday 4pm bookings by 30%</li>
+                                <li>Fill with teleconsults and follow-ups</li>
+                            </ul>
+                            <div class="meta-data">
+                                <span class="meta-impact">Impact: -3 to -4% on highest-risk slots</span>
+                                <span class="meta-owner">Owner: Department Heads</span>
+                                <span class="meta-effort">Effort: Low</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 7: ABOUT THIS PROJECT -->
+        <section id="about" class="about section-padding fade-in-section bg-light">
+            <div class="container text-center">
+                <h2 class="section-title">About This Project</h2>
+                <div class="about-content">
+                    <p>This project was built as a Business Analyst portfolio piece to demonstrate end-to-end analysis skills &mdash; from problem framing and data investigation to root cause analysis and stakeholder-ready recommendations. All data is synthetic and representative of real healthcare operations patterns.</p>
+                    
+                    <div class="tools-used">
+                        <span class="tool-pill">Excel</span>
+                        <span class="tool-pill">Power BI</span>
+                        <span class="tool-pill">SQL</span>
+                        <span class="tool-pill">PowerPoint</span>
+                        <span class="tool-pill">Chart.js</span>
+                    </div>
+
+                    <div class="skills-demonstrated">
+                        Stakeholder Analysis &middot; Root Cause Analysis &middot; Data Visualisation &middot; Business Recommendations &middot; Revenue Impact Quantification
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- SECTION: FOOTER -->
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <p>Healthcare No-Show Analysis &middot; Business Analyst Portfolio Project &middot; 2024</p>
+            <div class="footer-links">
+                <a href="#hero">LinkedIn</a>
+                <a href="#" onclick="generateDatasetCSV(); return false;">Download CSV Dataset</a>
+                <a href="Healthcare_Dashboard.xlsx" download>Download Excel Dashboard</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
